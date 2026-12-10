@@ -76,11 +76,11 @@ const styles = stylex.create({
     gap: "calc(var(--ariax-spacing, .25rem) * 2)",
     paddingInline: {
       default: "calc(var(--ariax-spacing, .25rem) * 2.5)",
-      ':is([data-slot="dropdown-menu-content"] *)': 0,
+      ':is([data-slot="dropdown-menu-content"] *, [data-slot="menu-content"] *)': 0,
     },
     paddingBlock: {
       default: "calc(var(--ariax-spacing, .25rem) * 2)",
-      ':is([data-slot="dropdown-menu-content"] *)': 0,
+      ':is([data-slot="dropdown-menu-content"] *, [data-slot="menu-content"] *)': 0,
     },
   },
   media: {
