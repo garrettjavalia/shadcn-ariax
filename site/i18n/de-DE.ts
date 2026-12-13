@@ -1,5 +1,16 @@
 export default {
   ui: {
+    "This selection is invalid.": "Diese Auswahl ist ungültig.",
+    "Vertical layout": "Vertikale Anordnung",
+    "Invalid state": "Fehlerzustand",
+    "Small size": "Kleine Größe",
+    "Show more": "Mehr anzeigen",
+    "All": "Alle",
+    Select: "Auswahlliste",
+    "Three-state checkbox": "Kontrollkästchen mit drei Zuständen",
+    "Toggle group": "Gruppe von Umschaltflächen",
+    Button: "Schaltfläche",
+    Example: "Beispiel",
     "Example files": "Beispieldateien",
     "View code": "Code anzeigen",
     "{{count}} components found": "Gefundene Komponenten: {{count}}",
@@ -25,22 +36,23 @@ export default {
     "The look of shadcn/ui, built with React Aria and StyleX. Install each component as editable source.":
       "Das Design von shadcn/ui, umgesetzt mit React Aria und StyleX. Installieren Sie die Komponenten als bearbeitbaren Quellcode.",
     "LIVE COMPONENT": "INTERAKTIVES BEISPIEL",
-    "A button, made yours.": "Ihr Button, Ihr Stil.",
-    "Choose a style and try the button.":
-      "Wählen Sie einen Stil und probieren Sie den Button aus.",
+    "Live component preview": "Komponentenvorschau",
+    "Choose an example and try it with your mouse or keyboard.":
+      "Wähle ein Beispiel und probiere es mit Maus oder Tastatur aus.",
     "Button variant": "Button-Variante",
     Outline: "Kontur",
     Solid: "Gefüllt",
     Ghost: "Transparent",
     Saved: "Gespeichert",
     "Try button": "Ausprobieren",
-    "Live button comparison": "Live-Vergleich der Buttons",
-    "Compare the rendered button in both implementations.":
-      "Sehen Sie sich das aktuelle DOM und die berechneten CSS-Werte beider Buttons in Ihrem Browser an.",
-    "Disable both buttons": "Beide Buttons deaktivieren",
-    "Checking buttons…": "Buttons werden verglichen…",
-    "Buttons match": "Verglichene Werte stimmen überein",
+    "Live component comparison": "Live-Vergleich der Komponenten",
+    "Compare the DOM and computed CSS. Each example tracks its own state. To compare the same state, you may need to repeat the same actions on both sides, then move focus outside both frames.":
+      "Vergleiche das DOM und das berechnete CSS. Jedes Beispiel verwaltet seinen eigenen Zustand. Für denselben Zustand musst du unter Umständen auf beiden Seiten dieselben Schritte ausführen. Klicke anschließend außerhalb beider Rahmen, um den Fokus zu entfernen.",
+    "Disabled": "Deaktiviert",
+    "Checking components…": "Komponenten werden verglichen…",
+    "Components match": "Komponenten stimmen überein",
     "Differences found": "Unterschiede gefunden",
+    "Focus state differs": "Fokuszustand unterscheidet sich",
     "Preview unavailable": "Die Vorschau ist nicht verfügbar.",
     "Comparison unavailable": "Vergleich nicht verfügbar",
     "DOM checks": "DOM-Prüfungen",
@@ -48,10 +60,10 @@ export default {
     "View differences": "Unterschiede anzeigen",
     "Retry comparison": "Erneut vergleichen",
     "Comparison scope": "Vergleichsumfang",
-    "This comparison runs in your browser at the current frame size and button state.":
-      "Der Vergleich läuft in Ihrem Browser mit der aktuellen Framegröße und dem aktuellen Zustand des Buttons.",
-    "It checks the button subtree, all computed CSS properties, and the ::before and ::after pseudo-elements. Generated classes and inline style strings are represented by their computed styles. IDs are compared by reference.":
-      "Geprüft werden der DOM-Teilbaum des Buttons, alle berechneten Stile sowie die Pseudoelemente ::before und ::after. Generierte Klassen und Inline-Stile werden anhand ihrer berechneten Werte verglichen, IDs anhand ihrer Referenzen.",
+    "This comparison runs in your browser at the current frame size and component state.":
+      "Der Vergleich verwendet die aktuelle Rahmengröße und den Komponentenzustand in deinem Browser.",
+    "It checks the example and any open Select popup, all computed CSS properties, and the ::before and ::after pseudo-elements. Generated classes and inline style strings are represented by their computed styles. IDs are compared by reference.":
+      "Geprüft werden das Beispiel und die geöffnete Auswahlliste mit allen berechneten CSS-Eigenschaften sowie den Pseudoelementen ::before und ::after. Generierte Klassen und Inline-Stile werden anhand der berechneten Stile verglichen, IDs anhand ihrer Referenzen.",
     "CSS properties": "CSS-Eigenschaften",
     "CSS variable checks": "Prüfungen der CSS-Variablen",
     "Inspect CSS variable differences":
@@ -81,7 +93,8 @@ export default {
       "Die Zustandsauswahl zeigt die Interaktionsstile in beiden Frames. Der Tastaturfokus bleibt auf dem Auswahlfeld.",
     "Native pseudo-classes": "Native Pseudoklassen",
     testingTitle: "Testmethoden",
-    testingPurpose: "Damit Aussehen und Verhalten von shadcn/ui im Produktivbetrieb erhalten bleiben, vergleichen wir beide Implementierungen unter denselben Bedingungen.",
+    testingPurpose:
+      "Damit Aussehen und Verhalten von shadcn/ui im Produktivbetrieb erhalten bleiben, vergleichen wir beide Implementierungen unter denselben Bedingungen.",
     comparisonTitle: "Vergleich mit shadcn/ui",
     comparisonDescription:
       "Wir vergleichen die DOM-Struktur und die berechneten Stile desselben Beispiels in AriaX und shadcn/ui.",
@@ -109,11 +122,11 @@ export default {
     "All components": "Alle Komponenten",
     Preview: "Vorschau",
     Code: "Code",
-    "GET STARTED / INSTALLATION": "ERSTE SCHRITTE / INSTALLATION",
+    Home: "Startseite",
+    Breadcrumb: "Brotkrumennavigation",
     "Install AriaX in a Vite or Next.js App Router project.":
       "Installieren Sie AriaX in einem Vite-Projekt oder im App Router von Next.js.",
     "Browse components": "Komponenten entdecken",
-    "REFERENCE / CATALOG": "REFERENZ / KATALOG",
     "Browse the React Aria component docs, with live StyleX previews and the AriaX source used to render them.":
       "Entdecken Sie die Dokumentation der React-Aria-Komponenten mit interaktiven StyleX-Beispielen und dem zugehörigen AriaX-Quellcode.",
     "Filter component catalog": "Komponentenkatalog filtern",
@@ -130,7 +143,7 @@ export default {
   },
   descriptions: {
     accordion:
-      "Untereinander angeordnete Überschriften lassen sich auswählen, um den jeweiligen Inhalt aufzuklappen.",
+      "Über die untereinander angeordneten Überschriften lässt sich der jeweilige Abschnitt auf- und zuklappen.",
     alert:
       "Hebt einen Hinweis hervor, der die Aufmerksamkeit der Nutzer erfordert.",
     "alert-dialog":
@@ -140,7 +153,8 @@ export default {
       "Zeigt Datei- oder Bildanhänge mit Vorschau, Metadaten, Uploadstatus und verfügbaren Aktionen.",
     avatar:
       "Stellt einen Nutzer durch ein Bild dar und zeigt bei Bedarf eine Alternative an.",
-    badge: "Stellt kurze Kennzeichnungen als Badge dar.",
+    badge:
+      "Kennzeichnet einen Status oder eine Kategorie mit einer kurzen Beschriftung.",
     breadcrumb:
       "Zeigt den Pfad zur aktuellen Seite als hierarchische Folge von Links.",
     bubble:
@@ -152,7 +166,7 @@ export default {
       "Ermöglicht die Auswahl eines Datums oder eines Zeitraums im Kalender.",
     card: "Zeigt eine Karte mit Kopfbereich, Inhalt und Fußbereich.",
     carousel:
-      "Ein mit Embla erstelltes Karussell mit Animationen und Wischgesten.",
+      "Ein animiertes Karussell mit Embla. Per Wischgeste oder Navigationstaste lässt sich zwischen den Folien wechseln.",
     chart:
       "Mit Recharts erstellte Diagramme zum Kopieren in das eigene Projekt.",
     checkbox:
@@ -165,16 +179,15 @@ export default {
     command:
       "Ein Befehlsmenü für die Suche und den schnellen Zugriff auf Aktionen.",
     "context-menu":
-      "Öffnet beispielsweise per Rechtsklick ein Menü mit kontextbezogenen Aktionen.",
-    "data-table": "Erstellt Datentabellen mit TanStack Table.",
+      "Ein Rechtsklick öffnet ein Menü mit kontextbezogenen Aktionen.",
+    "data-table": "Erstellt Datentabellen und Datenraster mit TanStack Table.",
     "date-picker":
-      "Eine Datumsauswahl mit Unterstützung für Zeiträume und vordefinierte Werte.",
+      "Ermöglicht die Auswahl eines Datums, eines Zeitraums oder eines voreingestellten Zeitraums.",
     dialog:
       "Legt ein Dialogfenster über das Hauptfenster oder einen anderen Dialog und sperrt die Interaktion mit den darunterliegenden Inhalten.",
     direction: "Ein Provider legt die Schreibrichtung der Anwendung fest.",
-    drawer: "Ein ausziehbarer Bereich für React.",
-    "dropdown-menu":
-      "Öffnet über einen Button ein Menü mit Aktionen oder Funktionen.",
+    drawer: "Ein React-Panel, das vom Bildschirmrand aus eingeblendet wird.",
+    "dropdown-menu": "Ein Button öffnet ein Menü mit Aktionen.",
     empty: "Zeigt einen Leerzustand an, wenn keine Inhalte vorhanden sind.",
     field:
       "Verbindet Beschriftungen, Steuerelemente und Hilfetexte zu barrierefreien Formularfeldern und Eingabegruppen.",
@@ -198,8 +211,7 @@ export default {
       "Ein natives HTML-Auswahlfeld mit dem Styling des Designsystems.",
     pagination:
       "Ermöglicht die Seitennavigation über Seitenzahlen sowie Links zur vorherigen und nächsten Seite.",
-    popover:
-      "Zeigt nach Betätigung eines Buttons zusätzliche Inhalte in einem Portal an.",
+    popover: "Öffnet per Button formatierte Inhalte in einem Portal.",
     progress:
       "Zeigt den Fortschritt einer Aufgabe an, üblicherweise als Fortschrittsbalken.",
     questionnaire:
@@ -207,7 +219,7 @@ export default {
     "radio-group":
       "Eine Gruppe von Optionsfeldern, aus der höchstens ein Eintrag ausgewählt werden kann.",
     resizable:
-      "Barrierefreie Panelgruppen und Layouts mit per Tastatur anpassbarer Größe.",
+      "Panelgruppen und Layouts lassen sich per Zeigegerät oder Tastatur in der Größe anpassen.",
     "scroll-area":
       "Erweitert das native Scrollverhalten um browserübergreifend anpassbare Stile.",
     select:
@@ -230,7 +242,7 @@ export default {
     "toggle-group":
       "Fasst mehrere Buttons mit jeweils zwei Zuständen zu einer Gruppe zusammen.",
     tooltip:
-      "Zeigt beim Fokussieren oder Überfahren mit der Maus einen kurzen Hinweis an.",
+      "Zeigt einen kurzen Hinweis, wenn ein Element den Tastaturfokus erhält oder der Mauszeiger darüber steht.",
     trace:
       "Zeigt Denkschritte, Werkzeugaufrufe und Quellen in ihrer Reihenfolge an.",
     typography:

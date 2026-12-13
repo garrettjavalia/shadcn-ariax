@@ -108,8 +108,11 @@ export function InputGroupTextarea({ xstyle, ...props }: TextareaProps) {
 }
 const ring =
   "0 0 0 0 #0000, 0 0 0 0 #0000, 0 0 0 0 #0000, 0 0 0 3px var(--ariax-group-ring), 0 0 0 0 #0000";
-const focus = ':has([data-slot="input-group-control"]:focus-visible)';
-const invalid = ':has([data-slot][aria-invalid="true"])';
+const focus =
+  ':has([data-slot="input-group-control"]:focus-visible):not(:has([popover] [data-slot="input-group-control"]:focus-visible))';
+const invalid =
+  ':has([data-slot][aria-invalid="true"]):not(:has([popover] [data-slot][aria-invalid="true"]))';
+const disabled = ":has(:disabled):not(:has([popover] :disabled))";
 const block =
   ':is(:has(>[data-align="block-start"]), :has(>[data-align="block-end"]))';
 const zeroRing =
@@ -141,8 +144,7 @@ const styles = stylex.create({
     borderColor: {
       default: "var(--input)",
       [comboboxContent]: "color-mix(in oklab, var(--input) 30%, transparent)",
-      ':has([data-slot="input-group-control"]:focus-visible):not(:has([data-slot][aria-invalid="true"]))':
-        "var(--ring)",
+      [`${focus}:not(${invalid})`]: "var(--ring)",
       [invalid]: "var(--destructive)",
       ':is([data-slot="combobox-content"] *):focus-within': "inherit",
     },
@@ -150,15 +152,15 @@ const styles = stylex.create({
       default: null,
       [comboboxContent]: "color-mix(in oklab, var(--input) 30%, transparent)",
       ":is(.dark *)": "color-mix(in oklab, var(--input) 30%, transparent)",
-      ":has(:disabled)": "color-mix(in oklab, var(--input) 50%, transparent)",
-      ":is(.dark *):has(:disabled)":
+      [disabled]: "color-mix(in oklab, var(--input) 50%, transparent)",
+      [`:is(.dark *)${disabled}`]:
         "color-mix(in oklab, var(--input) 80%, transparent)",
     },
-    opacity: { default: null, ":has(:disabled)": 0.5 },
+    opacity: { default: null, [disabled]: 0.5 },
     "--ariax-group-ring": {
       default: "color-mix(in oklab, var(--ring) 50%, transparent)",
       [invalid]: "color-mix(in oklab, var(--destructive) 20%, transparent)",
-      ':is(.dark *):has([data-slot][aria-invalid="true"])':
+      [`:is(.dark *)${invalid}`]:
         "color-mix(in oklab, var(--destructive) 40%, transparent)",
     },
     boxShadow: {

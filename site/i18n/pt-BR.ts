@@ -1,5 +1,16 @@
 export default {
   ui: {
+    "This selection is invalid.": "Esta seleção é inválida.",
+    "Vertical layout": "Disposição vertical",
+    "Invalid state": "Estado inválido",
+    "Small size": "Tamanho pequeno",
+    "Show more": "Mostrar mais",
+    "All": "Todos",
+    Select: "Seletor",
+    "Three-state checkbox": "Caixa de seleção de três estados",
+    "Toggle group": "Grupo de botões alternáveis",
+    Button: "Botão",
+    Example: "Exemplo",
     "Example files": "Arquivos do exemplo",
     "View code": "Ver código",
     "{{count}} components found": "Componentes encontrados: {{count}}",
@@ -25,21 +36,23 @@ export default {
     "The look of shadcn/ui, built with React Aria and StyleX. Install each component as editable source.":
       "O visual do shadcn/ui com React Aria e StyleX. Instale cada componente com o código-fonte e adapte-o ao seu projeto.",
     "LIVE COMPONENT": "COMPONENTE INTERATIVO",
-    "A button, made yours.": "Um botão do seu jeito.",
-    "Choose a style and try the button.": "Escolha um estilo e teste o botão.",
+    "Live component preview": "Prévia de componentes",
+    "Choose an example and try it with your mouse or keyboard.":
+      "Escolha um exemplo e experimente com o mouse ou o teclado.",
     "Button variant": "Variante do botão",
     Outline: "Contorno",
     Solid: "Sólido",
     Ghost: "Sem fundo",
     Saved: "Salvo",
     "Try button": "Testar botão",
-    "Live button comparison": "Comparação de botões ao vivo",
-    "Compare the rendered button in both implementations.":
-      "Confira o DOM atual e os estilos CSS calculados dos dois botões no navegador.",
-    "Disable both buttons": "Desativar os dois botões",
-    "Checking buttons…": "Comparando botões…",
-    "Buttons match": "Os valores comparados coincidem",
+    "Live component comparison": "Comparação de componentes ao vivo",
+    "Compare the DOM and computed CSS. Each example tracks its own state. To compare the same state, you may need to repeat the same actions on both sides, then move focus outside both frames.":
+      "Compare o DOM e o CSS calculado. Cada exemplo mantém seu próprio estado. Para comparar o mesmo estado, talvez seja preciso repetir as mesmas ações dos dois lados. Clique fora dos dois quadros para remover o foco.",
+    "Disabled": "Desativado",
+    "Checking components…": "Comparando componentes…",
+    "Components match": "Os componentes coincidem",
     "Differences found": "Diferenças encontradas",
+    "Focus state differs": "O estado do foco é diferente",
     "Preview unavailable": "A prévia não está disponível.",
     "Comparison unavailable": "Comparação indisponível",
     "DOM checks": "Verificações do DOM",
@@ -47,10 +60,10 @@ export default {
     "View differences": "Ver diferenças",
     "Retry comparison": "Tentar novamente",
     "Comparison scope": "Escopo da comparação",
-    "This comparison runs in your browser at the current frame size and button state.":
-      "A comparação usa o tamanho atual do quadro e o estado do botão no seu navegador.",
-    "It checks the button subtree, all computed CSS properties, and the ::before and ::after pseudo-elements. Generated classes and inline style strings are represented by their computed styles. IDs are compared by reference.":
-      "Verificamos a subárvore do botão, todos os estilos calculados e os pseudoelementos ::before e ::after. Classes geradas e estilos inline são comparados pelos valores calculados. Os IDs são comparados pelas referências.",
+    "This comparison runs in your browser at the current frame size and component state.":
+      "A comparação usa o tamanho atual dos quadros e o estado do componente no seu navegador.",
+    "It checks the example and any open Select popup, all computed CSS properties, and the ::before and ::after pseudo-elements. Generated classes and inline style strings are represented by their computed styles. IDs are compared by reference.":
+      "A comparação verifica o exemplo e a lista de seleção aberta, todas as propriedades CSS calculadas e os pseudoelementos ::before e ::after. Classes geradas e estilos em linha são comparados pelo estilo calculado e os IDs pela referência.",
     "CSS properties": "Propriedades CSS",
     "CSS variable checks": "Verificações de variáveis CSS",
     "Inspect CSS variable differences": "Ver diferenças nas variáveis CSS",
@@ -79,7 +92,8 @@ export default {
       "O seletor aplica os estilos do estado escolhido nos dois quadros. O foco do teclado permanece no seletor.",
     "Native pseudo-classes": "Pseudoclasses nativas",
     testingTitle: "Métodos de teste",
-    testingPurpose: "Comparamos o AriaX e o shadcn/ui nas mesmas condições para que, em produção, você possa contar com a aparência e o comportamento que já conhece do shadcn/ui.",
+    testingPurpose:
+      "Comparamos o AriaX e o shadcn/ui nas mesmas condições para que, em produção, você possa contar com a aparência e o comportamento que já conhece do shadcn/ui.",
     comparisonTitle: "Comparação com o shadcn/ui",
     comparisonDescription:
       "Comparamos o DOM e os estilos calculados do mesmo exemplo no AriaX e no shadcn/ui.",
@@ -107,11 +121,11 @@ export default {
     "All components": "Todos os componentes",
     Preview: "Prévia",
     Code: "Código",
-    "GET STARTED / INSTALLATION": "PRIMEIROS PASSOS / INSTALAÇÃO",
+    Home: "Início",
+    Breadcrumb: "Caminho de navegação",
     "Install AriaX in a Vite or Next.js App Router project.":
       "Instale o AriaX em um projeto com Vite ou com o App Router do Next.js.",
     "Browse components": "Explorar componentes",
-    "REFERENCE / CATALOG": "REFERÊNCIA / CATÁLOGO",
     "Browse the React Aria component docs, with live StyleX previews and the AriaX source used to render them.":
       "Consulte a documentação dos componentes do React Aria, teste os exemplos com StyleX e veja o código do AriaX usado em cada um.",
     "Filter component catalog": "Filtrar o catálogo de componentes",
@@ -134,26 +148,26 @@ export default {
       "Abre uma caixa de diálogo modal para apresentar informações importantes e pedir uma resposta.",
     "aspect-ratio": "Exibe o conteúdo na proporção indicada.",
     attachment:
-      "Exibe um anexo com prévia, metadados, estado do envio e ações.",
+      "Exibe um arquivo ou uma imagem em anexo com prévia, metadados, estado do envio e ações.",
     avatar:
       "Representa o usuário com uma imagem e exibe uma alternativa se a imagem não carregar.",
     badge: "Exibe um rótulo curto para identificar um estado ou uma categoria.",
     breadcrumb:
       "Mostra o caminho até a página atual com uma hierarquia de links.",
     bubble:
-      "Exibe mensagens em balões com opções de alinhamento, agrupamento, reações e conteúdo recolhível.",
-    button:
-      "Exibe um botão para executar uma ação ou aplica seu estilo a outro elemento.",
+      "Exibe mensagens em balões com vários estilos, alinhamento, agrupamento, reações e conteúdo recolhível.",
+    button: "Exibe um botão ou aplica seu estilo a outro elemento.",
     "button-group": "Agrupa botões relacionados com um estilo consistente.",
     calendar:
       "Permite selecionar uma data ou um intervalo de datas em um calendário.",
     card: "Organiza o conteúdo em um cartão com cabeçalho, corpo e rodapé.",
     carousel:
-      "Exibe slides que podem ser percorridos por gestos ou controles com o Embla.",
-    chart: "Cria gráficos de dados com o Recharts.",
+      "Um carrossel animado criado com o Embla. Deslize ou use os botões de navegação para mudar de slide.",
+    chart:
+      "Gráficos criados com o Recharts que você pode copiar para o seu projeto.",
     checkbox: "Permite marcar e desmarcar uma opção.",
     "code-block":
-      "Exibe código, saída do terminal e diferenças entre versões, com cabeçalho, números de linha e botão de cópia opcionais.",
+      "Exibe código, saída do terminal e diferenças entre versões. Oferece cabeçalho opcional, números de linha e botão de cópia.",
     collapsible: "Permite expandir e recolher um painel de conteúdo.",
     combobox: "Sugere opções para completar o texto durante a digitação.",
     command: "Oferece um menu de busca e acesso rápido a ações.",
@@ -163,10 +177,10 @@ export default {
     "date-picker":
       "Permite selecionar uma data, um intervalo ou um período predefinido.",
     dialog:
-      "Abre uma caixa de diálogo sobre a página e bloqueia a interação com o conteúdo ao fundo.",
-    direction: "Define a direção do texto do aplicativo.",
+      "Abre uma caixa de diálogo sobre a janela principal ou outro diálogo e bloqueia a interação com o conteúdo ao fundo.",
+    direction: "Um provedor que define a direção do texto do aplicativo.",
     drawer: "Exibe um painel React que desliza a partir de uma borda da tela.",
-    "dropdown-menu": "Abre um menu de ações ou opções a partir de um botão.",
+    "dropdown-menu": "Um botão abre um menu de ações.",
     empty: "Descreve o estado de uma área que ainda não tem conteúdo.",
     field:
       "Combina rótulos, controles e texto de ajuda para criar campos e grupos de campos acessíveis.",
@@ -176,16 +190,16 @@ export default {
       "Permite digitar texto em formulários com estilos e recursos de acessibilidade integrados.",
     "input-group": "Agrupa um campo com botões, complementos e texto de ajuda.",
     "input-otp":
-      "Permite digitar e colar um código de uso único em um campo acessível.",
+      "Permite digitar, copiar e colar um código de uso único em um campo acessível.",
     item: "Reúne mídia, título, descrição e ações em um item.",
     kbd: "Identifica teclas e atalhos de teclado no texto.",
     label: "Cria um rótulo acessível e o associa a um controle.",
     marker:
-      "Insere estados, notas do sistema, linhas com borda ou separadores com rótulo em uma conversa.",
+      "Insere indicadores de status em linha, notas do sistema, linhas com borda ou separadores com rótulo em uma conversa.",
     message:
-      "Exibe uma mensagem com opções de avatar, cabeçalho, rodapé e alinhamento.",
+      "Exibe uma mensagem de conversa com avatar, cabeçalho e rodapé opcionais e alinhamento configurável.",
     "message-scroller":
-      "Gerencia a rolagem da conversa: fixa turnos, abre conversas salvas, acompanha respostas em andamento, carrega o histórico sem perder a posição e permite ir diretamente a qualquer mensagem.",
+      "Gerencia a rolagem da conversa: fixa turnos, abre conversas salvas, acompanha respostas à medida que são transmitidas, carrega o histórico sem perder a posição e permite ir diretamente a qualquer mensagem.",
     "native-select":
       "Aplica os estilos do sistema de design ao seletor nativo do HTML.",
     pagination:
@@ -195,24 +209,26 @@ export default {
     progress:
       "Indica o progresso de uma tarefa, geralmente por meio de uma barra.",
     questionnaire:
-      "Organiza questionários em etapas com perguntas de escolha única, múltipla, resposta livre ou preenchimento opcional.",
+      "Organiza questionários em etapas com perguntas de escolha única, de múltipla escolha e de resposta livre. Também permite pular perguntas.",
     "radio-group":
       "Permite escolher uma única opção em um grupo de botões de seleção.",
-    resizable: "Permite redimensionar painéis com o ponteiro ou o teclado.",
+    resizable:
+      "Permite redimensionar grupos de painéis e layouts com o ponteiro ou o teclado.",
     "scroll-area":
-      "Personaliza a aparência das barras de rolagem nativas em diferentes navegadores.",
-    select: "Abre uma lista de opções para o usuário escolher uma delas.",
+      "Mantém a rolagem nativa e permite personalizar sua aparência em diferentes navegadores.",
+    select:
+      "Um botão abre a lista de opções para que o usuário escolha uma delas.",
     separator: "Separa seções de conteúdo de forma visual ou semântica.",
     sheet:
-      "Exibe em um painel de diálogo conteúdo que complementa a tela principal.",
+      "Estende o componente Dialog para exibir conteúdo que complementa a tela principal.",
     sidebar:
       "Permite montar e personalizar uma barra lateral com suporte a temas.",
-    skeleton:
-      "Reserva espaço e exibe uma prévia do formato enquanto o conteúdo carrega.",
+    skeleton: "Exibe um marcador de posição enquanto o conteúdo é carregado.",
     slider:
-      "Permite selecionar um valor dentro de um intervalo arrastando um controle.",
+      "Permite selecionar um valor dentro de um intervalo com um controle deslizante.",
     sonner: "Exibe notificações breves em React com o Sonner.",
-    spinner: "Exibe um indicador de carregamento ou atividade.",
+    spinner:
+      "Um indicador giratório que mostra que o conteúdo está carregando.",
     switch: "Permite ativar e desativar uma configuração.",
     table: "Exibe dados em uma tabela que se adapta à largura disponível.",
     tabs: "Organiza o conteúdo em abas e exibe um painel por vez.",
@@ -222,7 +238,7 @@ export default {
     tooltip:
       "Exibe uma dica breve quando um elemento recebe foco pelo teclado ou o ponteiro passa sobre ele.",
     trace:
-      "Reúne etapas de raciocínio, chamadas de ferramentas e fontes em um registro de execução.",
+      "Exibe em sequência as etapas de raciocínio, as chamadas de ferramentas e as fontes.",
     typography:
       "Define estilos para títulos, parágrafos, listas e outros elementos de texto.",
   },

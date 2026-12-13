@@ -1,5 +1,16 @@
 export default {
   ui: {
+    "This selection is invalid.": "This selection is invalid.",
+    "Vertical layout": "Vertical layout",
+    "Invalid state": "Invalid state",
+    "Small size": "Small size",
+    "Show more": "Show more",
+    "All": "All",
+    Select: "Select",
+    "Three-state checkbox": "Three-state checkbox",
+    "Toggle group": "Toggle group",
+    Button: "Button",
+    Example: "Example",
     "Example files": "Example files",
     "View code": "View code",
     "{{count}} components found": "Components found: {{count}}",
@@ -24,21 +35,23 @@ export default {
     "The look of shadcn/ui, built with React Aria and StyleX. Install each component as editable source.":
       "The look of shadcn/ui, built with React Aria and StyleX. Install each component as editable source.",
     "LIVE COMPONENT": "LIVE COMPONENT",
-    "A button, made yours.": "A button, made yours.",
-    "Choose a style and try the button.": "Choose a style and try the button.",
+    "Live component preview": "Live component preview",
+    "Choose an example and try it with your mouse or keyboard.":
+      "Choose an example and try it with your mouse or keyboard.",
     "Button variant": "Button variant",
     Outline: "Outline",
     Solid: "Solid",
     Ghost: "Ghost",
     Saved: "Saved",
     "Try button": "Try button",
-    "Live button comparison": "Live button comparison",
-    "Compare the rendered button in both implementations.":
-      "Inspect the current DOM and computed CSS of both buttons in your browser.",
-    "Disable both buttons": "Disable both buttons",
-    "Checking buttons…": "Checking buttons…",
-    "Buttons match": "Buttons match",
+    "Live component comparison": "Live component comparison",
+    "Compare the DOM and computed CSS. Each example tracks its own state. To compare the same state, you may need to repeat the same actions on both sides, then move focus outside both frames.":
+      "Compare the DOM and computed CSS. Each example tracks its own state. To compare the same state, you may need to repeat the same actions on both sides, then move focus outside both frames.",
+    "Disabled": "Disabled",
+    "Checking components…": "Checking components…",
+    "Components match": "Components match",
     "Differences found": "Differences found",
+    "Focus state differs": "Focus state differs",
     "Preview unavailable": "Preview unavailable.",
     "Comparison unavailable": "Comparison unavailable",
     "DOM checks": "DOM checks",
@@ -46,10 +59,10 @@ export default {
     "View differences": "View differences",
     "Retry comparison": "Retry comparison",
     "Comparison scope": "Comparison scope",
-    "This comparison runs in your browser at the current frame size and button state.":
-      "This comparison runs in your browser at the current frame size and button state.",
-    "It checks the button subtree, all computed CSS properties, and the ::before and ::after pseudo-elements. Generated classes and inline style strings are represented by their computed styles. IDs are compared by reference.":
-      "It checks the button subtree, all computed CSS properties, and the ::before and ::after pseudo-elements. Generated classes and inline style strings are represented by their computed styles. IDs are compared by reference.",
+    "This comparison runs in your browser at the current frame size and component state.":
+      "This comparison runs in your browser at the current frame size and component state.",
+    "It checks the example and any open Select popup, all computed CSS properties, and the ::before and ::after pseudo-elements. Generated classes and inline style strings are represented by their computed styles. IDs are compared by reference.":
+      "It checks the example and any open Select popup, all computed CSS properties, and the ::before and ::after pseudo-elements. Generated classes and inline style strings are represented by their computed styles. IDs are compared by reference.",
     "CSS properties": "CSS properties",
     "CSS variable checks": "CSS variable checks",
     "Inspect CSS variable differences": "Inspect CSS variable differences",
@@ -78,7 +91,8 @@ export default {
       "The state control previews interaction styles in both frames. Keyboard focus stays on the control.",
     "Native pseudo-classes": "Native pseudo-classes",
     testingTitle: "Testing methods",
-    testingPurpose: "We compare AriaX with shadcn/ui under the same conditions so you can rely on familiar visuals and behavior in production.",
+    testingPurpose:
+      "We compare AriaX with shadcn/ui under the same conditions so you can rely on familiar visuals and behavior in production.",
     comparisonTitle: "Compare with shadcn/ui",
     comparisonDescription:
       "We compare the DOM and computed styles of the same example in AriaX and shadcn/ui.",
@@ -106,11 +120,11 @@ export default {
     "All components": "All components",
     Preview: "Preview",
     Code: "Code",
-    "GET STARTED / INSTALLATION": "GET STARTED / INSTALLATION",
+    Home: "Home",
+    Breadcrumb: "Breadcrumb",
     "Install AriaX in a Vite or Next.js App Router project.":
       "Install AriaX in a Vite or Next.js App Router project.",
     "Browse components": "Browse components",
-    "REFERENCE / CATALOG": "REFERENCE / CATALOG",
     "Browse the React Aria component docs, with live StyleX previews and the AriaX source used to render them.":
       "Browse the React Aria component docs, with live StyleX previews and the AriaX source used to render them.",
     "Filter component catalog": "Filter component catalog",
@@ -127,15 +141,15 @@ export default {
   },
   descriptions: {
     accordion:
-      "A vertically stacked set of interactive headings that each reveal a section of content.",
+      "Stacks headings vertically. Select a heading to expand or collapse its section.",
     alert: "Displays a callout for user attention.",
     "alert-dialog":
       "A modal dialog that interrupts the user with important content and expects a response.",
     "aspect-ratio": "Displays content within a desired ratio.",
     attachment:
-      "Displays a file or image attachment with media, metadata, upload state, and actions.",
+      "Displays a file or image attachment with a preview, metadata, upload status, and actions.",
     avatar: "An image element with a fallback for representing the user.",
-    badge: "Displays a badge or a component that looks like a badge.",
+    badge: "Displays a short label for a status or category.",
     breadcrumb:
       "Displays the path to the current resource using a hierarchy of links.",
     bubble:
@@ -146,9 +160,9 @@ export default {
     calendar:
       "A calendar component that allows users to select a date or a range of dates.",
     card: "Displays a card with header, content, and footer.",
-    carousel: "A carousel with motion and swipe built using Embla.",
-    chart:
-      "Beautiful charts. Built using Recharts. Copy and paste into your apps.",
+    carousel:
+      "An animated carousel built with Embla. Move between slides with a swipe or the navigation buttons.",
+    chart: "Charts built with Recharts that you can copy into your project.",
     checkbox:
       "A control that allows the user to toggle between checked and not checked.",
     "code-block":
@@ -157,27 +171,26 @@ export default {
     combobox: "Autocomplete input with a list of suggestions.",
     command: "Command menu for search and quick actions.",
     "context-menu": "Displays a menu of actions triggered by a right click.",
-    "data-table": "Powerful table and datagrids built using TanStack Table.",
+    "data-table": "Build data tables and grids with TanStack Table.",
     "date-picker": "A date picker component with range and presets.",
     dialog:
       "A window overlaid on either the primary window or another dialog window, rendering the content underneath inert.",
     direction:
       "A provider component that sets the text direction for your application.",
-    drawer: "A drawer component for React.",
-    "dropdown-menu":
-      "Displays a menu to the user — such as a set of actions or functions — triggered by a button.",
+    drawer: "A React panel that slides in from the edge of the screen.",
+    "dropdown-menu": "Opens a menu of actions when a button is pressed.",
     empty: "Use the Empty component to display an empty state.",
     field:
       "Combine labels, controls, and help text to compose accessible form fields and grouped inputs.",
     "hover-card":
-      "A popover that appears on hover, focus, or long press to preview content available behind a link.",
+      "Previews a link’s destination on hover, focus, or long press.",
     input:
       "A text input component for forms and user data entry with built-in styling and accessibility features.",
     "input-group": "Add addons, buttons, and helper content to inputs.",
     "input-otp":
       "Accessible one-time password component with copy paste functionality.",
     item: "A versatile component for displaying content with media, title, description, and actions.",
-    kbd: "Used to display textual user input from keyboard.",
+    kbd: "Displays keyboard input such as key names and shortcuts.",
     label: "Renders an accessible label associated with controls.",
     marker:
       "Displays an inline status, system note, bordered row, or labeled separator in a conversation.",
@@ -187,7 +200,7 @@ export default {
       "A chat scroll container that anchors turns, opens saved transcripts, follows streamed responses, loads history without jumping, and jumps to any message.",
     "native-select":
       "A styled native HTML select element with consistent design system integration.",
-    pagination: "Pagination with page navigation, next and previous links.",
+    pagination: "Navigate by page number or use the previous and next links.",
     popover: "Displays rich content in a portal, triggered by a button.",
     progress:
       "Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.",
@@ -195,8 +208,7 @@ export default {
       "A multi-step questionnaire with single-choice, multiple-choice, freeform, and skippable questions.",
     "radio-group":
       "A set of checkable buttons—known as radio buttons—where no more than one of the buttons can be checked at a time.",
-    resizable:
-      "Accessible resizable panel groups and layouts with keyboard support.",
+    resizable: "Resize panel groups and layouts with a pointer or keyboard.",
     "scroll-area":
       "Augments native scroll functionality for custom, cross-browser styling.",
     select:
@@ -208,19 +220,17 @@ export default {
     skeleton: "Use to show a placeholder while content is loading.",
     slider:
       "An input where the user selects a value from within a given range.",
-    sonner: "An opinionated toast component for React.",
-    spinner: "An indicator that can be used to show a loading state.",
-    switch:
-      "A control that allows the user to toggle between checked and not checked.",
+    sonner: "Displays toast notifications in React.",
+    spinner: "A spinning indicator that shows a loading state.",
+    switch: "Turns a setting on or off.",
     table: "A responsive table component.",
     tabs: "A set of layered sections of content—known as tab panels—that are displayed one at a time.",
-    textarea:
-      "Displays a form textarea or a component that looks like a textarea.",
+    textarea: "A form field for entering multiple lines of text.",
     toggle: "A two-state button that can be either on or off.",
     "toggle-group": "A set of two-state buttons that can be toggled on or off.",
     tooltip:
       "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.",
-    trace: "The building block for reasoning, tool calls, sources and more.",
+    trace: "Displays reasoning steps, tool calls, and sources in sequence.",
     typography: "Styles for headings, paragraphs, lists...etc",
   },
 };

@@ -1,5 +1,16 @@
 export default {
   ui: {
+    "This selection is invalid.": "選択した値は無効です。",
+    "Vertical layout": "縦配置",
+    "Invalid state": "エラー状態",
+    "Small size": "小さいサイズ",
+    "Show more": "さらに表示",
+    "All": "すべて",
+    Select: "セレクト",
+    "Three-state checkbox": "3 状態チェックボックス",
+    "Toggle group": "トグルグループ",
+    Button: "ボタン",
+    Example: "例",
     "Example files": "サンプルファイル",
     "View code": "コードを表示",
     "{{count}} components found": "検索結果：{{count}} 件",
@@ -25,22 +36,23 @@ export default {
     "The look of shadcn/ui, built with React Aria and StyleX. Install each component as editable source.":
       "shadcn/ui のデザインを React Aria と StyleX で実装しました。各コンポーネントのソースコードをインストールして編集できます。",
     "LIVE COMPONENT": "コンポーネントを試す",
-    "A button, made yours.": "ボタンを試してみよう。",
-    "Choose a style and try the button.":
-      "スタイルを選んでボタンを押してみてください。",
+    "Live component preview": "コンポーネントのプレビュー",
+    "Choose an example and try it with your mouse or keyboard.":
+      "例を選び、マウスやキーボードで操作してみてください。",
     "Button variant": "ボタンのスタイル",
     Outline: "枠線",
     Solid: "塗りつぶし",
     Ghost: "背景なし",
     Saved: "保存済み",
     "Try button": "押してみる",
-    "Live button comparison": "ボタンのライブ比較",
-    "Compare the rendered button in both implementations.":
-      "ブラウザーで両方のボタンの現在の DOM と計算済み CSS を確認できます。",
-    "Disable both buttons": "両方のボタンを無効にする",
-    "Checking buttons…": "比較中…",
-    "Buttons match": "比較項目が一致しました",
+    "Live component comparison": "コンポーネントのライブ比較",
+    "Compare the DOM and computed CSS. Each example tracks its own state. To compare the same state, you may need to repeat the same actions on both sides, then move focus outside both frames.":
+      "DOM と計算済み CSS を比較します。各例は独立した状態を持つため、同じ状態を比較するには左右で同じ順序で操作する必要がある場合があります。フォーカスを外して比較するには、最後にフレームの外をクリックしてください。",
+    "Disabled": "無効",
+    "Checking components…": "コンポーネントを比較中…",
+    "Components match": "比較項目が一致",
     "Differences found": "差分があります",
+    "Focus state differs": "フォーカス状態が異なります",
     "Preview unavailable": "プレビューを表示できません。",
     "Comparison unavailable": "比較できません",
     "DOM checks": "DOM の比較項目",
@@ -48,10 +60,10 @@ export default {
     "View differences": "差分を表示",
     "Retry comparison": "再比較",
     "Comparison scope": "比較範囲",
-    "This comparison runs in your browser at the current frame size and button state.":
-      "現在のブラウザー、フレームの大きさ、ボタンの状態で比較します。",
-    "It checks the button subtree, all computed CSS properties, and the ::before and ::after pseudo-elements. Generated classes and inline style strings are represented by their computed styles. IDs are compared by reference.":
-      "ボタンとその子孫の DOM、すべての計算済みスタイル、疑似要素 ::before と ::after を検査します。生成されたクラスとインラインスタイルは計算結果で、ID は参照先で比較します。",
+    "This comparison runs in your browser at the current frame size and component state.":
+      "現在のブラウザーのフレームサイズとコンポーネントの状態で比較します。",
+    "It checks the example and any open Select popup, all computed CSS properties, and the ::before and ::after pseudo-elements. Generated classes and inline style strings are represented by their computed styles. IDs are compared by reference.":
+      "例と開いている選択リストについて、すべての計算済み CSS プロパティと ::before、::after 疑似要素を確認します。生成クラスとインラインスタイルは計算済みスタイルで、ID は参照先で比較します。",
     "CSS properties": "CSS プロパティ",
     "CSS variable checks": "CSS 変数の比較項目",
     "Inspect CSS variable differences": "CSS 変数の差分を見る",
@@ -80,7 +92,8 @@ export default {
       "選択した状態のスタイルを両方のフレームに適用します。実際のキーボードフォーカスは選択コントロールに残ります。",
     "Native pseudo-classes": "ブラウザーの実際の疑似クラス",
     testingTitle: "検証方法",
-    testingPurpose: "本番環境でも shadcn/ui の見た目と動作を保てるよう、同じ条件で両方の実装を比較しています。",
+    testingPurpose:
+      "本番環境でも shadcn/ui の見た目と動作を保てるよう、同じ条件で両方の実装を比較しています。",
     comparisonTitle: "shadcn/ui との比較",
     comparisonDescription:
       "AriaX と shadcn/ui で同じサンプルを表示し、DOM 構造とブラウザーが計算したスタイルを比較します。",
@@ -108,11 +121,11 @@ export default {
     "All components": "すべてのコンポーネント",
     Preview: "プレビュー",
     Code: "コード",
-    "GET STARTED / INSTALLATION": "はじめに / インストール",
+    Home: "ホーム",
+    Breadcrumb: "パンくずリスト",
     "Install AriaX in a Vite or Next.js App Router project.":
       "Vite または Next.js App Router のプロジェクトに AriaX を導入します。",
     "Browse components": "コンポーネントを見る",
-    "REFERENCE / CATALOG": "リファレンス / カタログ",
     "Browse the React Aria component docs, with live StyleX previews and the AriaX source used to render them.":
       "React Aria コンポーネントのドキュメントを参照し、StyleX の動くプレビューとその実装に使った AriaX のソースを確認できます。",
     "Filter component catalog": "コンポーネントを絞り込む",
@@ -128,7 +141,8 @@ export default {
     "Component examples and source": "コンポーネントの例とソースコード",
   },
   descriptions: {
-    accordion: "縦に並んだ見出しを選ぶと、対応するセクションが展開されます。",
+    accordion:
+      "縦に並んだ見出しを選ぶと、対応するセクションを展開したり折りたたんだりできます。",
     alert: "ユーザーに気付いてほしい情報を目立つ形で表示します。",
     "alert-dialog":
       "重要な情報をモーダルダイアログに表示し、ユーザーの応答を待ちます。",
@@ -137,7 +151,7 @@ export default {
       "添付ファイルや画像のプレビュー、メタデータ、アップロード状態、操作を表示します。",
     avatar:
       "ユーザーを表す画像を表示します。画像が利用できない場合は代替表示に切り替わります。",
-    badge: "短いラベルをバッジとして表示します。",
+    badge: "状態やカテゴリーを短いラベルで表示します。",
     breadcrumb: "階層化されたリンクで、現在のページまでの経路を示します。",
     bubble:
       "会話を吹き出しに表示します。スタイルや配置の変更、グループ化、リアクション、折りたたみに対応します。",
@@ -146,7 +160,7 @@ export default {
     calendar: "カレンダーから日付または期間を選択できます。",
     card: "ヘッダー、本文、フッターをカードにまとめます。",
     carousel:
-      "Embla を使った、アニメーションとスワイプ操作に対応するカルーセルです。",
+      "Embla を使ったアニメーション付きのカルーセルです。スワイプまたはナビゲーションボタンでスライドを切り替えられます。",
     chart: "Recharts を使ったグラフをコピーしてプロジェクトに組み込めます。",
     checkbox: "チェックボックスで項目の選択状態を切り替えます。",
     "code-block":
@@ -154,15 +168,16 @@ export default {
     collapsible: "パネルを展開または折りたたむことができます。",
     combobox: "入力内容に応じて選択候補を表示するコンボボックスです。",
     command: "検索や操作をすばやく実行するためのコマンドメニューです。",
-    "context-menu": "右クリックなどの操作で、対象に応じたメニューを開きます。",
-    "data-table": "TanStack Table を使ってデータテーブルを構築します。",
+    "context-menu": "右クリックすると、対象に応じた操作メニューが開きます。",
+    "data-table":
+      "TanStack Table を使ってデータテーブルやグリッドを構築します。",
     "date-picker": "日付、期間、事前に設定した期間を選べる日付ピッカーです。",
     dialog:
       "ウィンドウや別のダイアログの上に表示され、背後のコンテンツへの操作を一時的に無効にします。",
     direction:
       "アプリケーションのテキストの書字方向を指定するプロバイダーです。",
     drawer: "画面の端から引き出せる React のパネルです。",
-    "dropdown-menu": "ボタンを押すと、操作や機能のメニューを表示します。",
+    "dropdown-menu": "ボタンを押すと操作メニューが開きます。",
     empty: "表示する項目がないときの状態を示します。",
     field:
       "ラベル、入力コントロール、ヘルプを組み合わせて、アクセシブルな入力欄や入力グループを作成します。",
@@ -177,7 +192,7 @@ export default {
     kbd: "キー名やショートカットなど、キーボードで入力する内容を表示します。",
     label: "入力コントロールに関連付けたアクセシブルなラベルを表示します。",
     marker:
-      "会話の中で、ステータス、システムメモ、枠付きの行、ラベル付きの区切りを表示します。",
+      "会話内にインラインのステータス、システムメモ、枠付きの行、ラベル付きの区切りを表示します。",
     message:
       "会話内のメッセージを表示します。アバター、ヘッダー、フッター、配置を設定できます。",
     "message-scroller":
@@ -191,7 +206,7 @@ export default {
       "単一選択、複数選択、自由記述、スキップ可能な質問を含む段階式アンケートです。",
     "radio-group": "選択肢のうち一つだけを選べるラジオボタンのグループです。",
     resizable:
-      "キーボード操作に対応した、サイズ変更可能なパネルグループとレイアウトです。",
+      "ポインターやキーボードでパネルグループやレイアウトのサイズを変更できます。",
     "scroll-area":
       "ブラウザー標準のスクロール操作を保ちつつ、ブラウザー間で一貫したスタイルを設定できます。",
     select: "ボタンを押して選択肢のリストを開き、項目を選びます。",
@@ -209,7 +224,8 @@ export default {
     textarea: "複数行のテキストを入力できるフォーム要素を表示します。",
     toggle: "オンとオフの二つの状態を切り替えるボタンです。",
     "toggle-group": "オンとオフを切り替えられるボタンをグループにまとめます。",
-    tooltip: "フォーカス時やマウスを重ねたときに、短い説明を表示します。",
+    tooltip:
+      "要素にキーボードでフォーカスするかマウスを重ねると、短い説明を表示します。",
     trace: "推論の手順、ツール呼び出し、参照元を順番に表示します。",
     typography:
       "見出し、段落、リストなどのテキスト要素のスタイルを表示します。",
