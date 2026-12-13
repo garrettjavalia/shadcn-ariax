@@ -71,12 +71,27 @@ The first three commands check types, formatting, and the installation catalog. 
 | Additional check | Command |
 | --- | --- |
 | Real CLI installation and a build of the app using the installed components | `pnpm test:install` |
+| Installation limited to changed items | `ARIAX_INSTALL_COMPONENTS=trace,code-block pnpm test:install` |
 | StyleX CSS extraction | `pnpm test:stylex` |
 | Original source preparation and example generation | `pnpm test:upstream` and `pnpm upstream:check` |
 | Both Storybook builds | `pnpm build` |
 | Browser test report | `pnpm test:report` |
 
-PR CI checks types, builds, and static DOM/CSS comparisons with the originals. Run the relevant browser tests to check interactions, pixels, and animations too. Normally, test the parts you changed. Use `pnpm test:full` only when full verification is needed; it also includes installation and builds and takes substantially longer.
+PR CI checks types, builds, and static DOM/CSS comparisons with the originals. Run the relevant browser tests to check interactions, pixels, and animations too. After a fix, rerun failed and affected cases. Run the full local suite only when explicitly requested. `pnpm test` runs detailed browser tests; `pnpm test:full` additionally includes installation, builds and other checks. Documentation-only changes do not require browser reruns.
+
+Use `pnpm test:benchmark:ci` to measure only common CI E2E. Set `ARIAX_STATIC_STORYBOOK=1` to use prepared static builds. `test-results/benchmark.json` records wall time, the 600-second budget result, comparison count, navigation/readiness/comparison phase timings, and the slowest navigations. Test failures or exceeding the budget produce a nonzero exit; meeting the runtime target does not imply passing tests. This command does not run the full detailed E2E suite.
+
+Rebuild both Storybooks with `pnpm build` after source or story changes before using static mode. The benchmark evaluates its 600-second budget after execution; it does not forcibly stop at ten minutes. To repeat only MessageScroller behavior checks:
+
+```sh
+pnpm test tests/message-scroller.spec.ts --repeat-each=5
+```
+
+### Browser readiness and timeouts
+
+Detailed E2E reuses Preview between different stories in the same environment within one test. Repeating a story or changing theme, args or address starts a new document. Transition deadlines are independent of the page clock; failures restore listeners and animation inventory. Each test uses an isolated context.
+
+Budgets live in [tests/timeouts.ts](../../../tests/timeouts.ts): ordinary tests 45s; assertions, actions and browser readiness 5s; document navigation 15s; Preview transitions 10s; common batches 90s; spacing batches 60s; official preview groups 45–120s. Streaming completion assertions use 20s and server startup uses 120s.
 
 ## Connect stories to official examples
 
@@ -172,9 +187,11 @@ ARIAX_REGISTRY_URL=https://raw.githubusercontent.com/garrettjavalia/shadcn-ariax
 
 Listing the registry in shadcn/ui's official directory is a separate step. See the [submission guide](https://ui.shadcn.com/docs/registry/registry-index).
 
-### Publishing Storybook to GitHub Pages
+### Publishing the AriaX site to GitHub Pages
 
-Pushing to `deploy-github-pages` builds AriaX Storybook and deploys it to the [public Storybook](https://garrettjavalia.github.io/shadcn-ariax/). The contents of `dist/stylex/` are uploaded; build output is not stored on a separate branch.
+Pushing to `deploy-github-pages` runs `pnpm build:site` and uploads `dist/site/`. The [project homepage](https://garrettjavalia.github.io/shadcn-ariax/) serves `index.html`, the English landing page. The browser can redirect to a supported locale, such as `/shadcn-ariax/ko/`. The installation guide and component viewer are under `docs/installation/` and `docs/components/` relative to each language’s homepage. The Pages artifact contains the static site, native example modules and registry files. Use `pnpm storybook` locally to develop and compare stories.
+
+Pull requests build the site at its project path and run the Chromium checks. A push to `deploy-github-pages` or a manual run on that branch deploys the verified artifact. If the deployment branch and `main` have diverged, copy the release commit’s entire tree into a clean worktree of the deployment branch and push it as a new commit to preserve the deployment history.
 
 For initial setup, check these two GitHub settings:
 

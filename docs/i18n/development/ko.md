@@ -71,12 +71,27 @@ PARITY_COMPONENT=components-button-- pnpm test:ci
 | 추가로 확인할 내용 | 명령 |
 | --- | --- |
 | 실제 CLI 설치와 설치 후 앱 빌드 | `pnpm test:install` |
+| 변경한 항목만 설치 검사 | `ARIAX_INSTALL_COMPONENTS=trace,code-block pnpm test:install` |
 | StyleX CSS 추출 | `pnpm test:stylex` |
 | 원본 준비·예제 생성 | `pnpm test:upstream` 및 `pnpm upstream:check` |
 | 양쪽 Storybook 빌드 | `pnpm build` |
 | 브라우저 검사 결과 보기 | `pnpm test:report` |
 
-PR의 CI는 타입·빌드와 원본 대비 정적 DOM·CSS 등을 검사합니다. 조작·픽셀·애니메이션까지 확인하려면 관련 브라우저 테스트도 실행해야 합니다. 평소에는 수정한 부분을 검사하고, 전체 검증이 필요할 때만 `pnpm test:full`을 실행합니다. 전체 검증에는 설치와 빌드도 포함되어 시간이 오래 걸립니다.
+PR의 CI는 타입·빌드와 원본 대비 정적 DOM·CSS 등을 검사합니다. 조작·픽셀·애니메이션까지 확인하려면 관련 브라우저 테스트도 실행해야 합니다. 수정 후에는 실패·영향 범위만 재검사하고 로컬 전체 수트는 명시적으로 요청받았을 때만 실행합니다. `pnpm test`는 상세 브라우저 검사를, `pnpm test:full`은 설치·빌드와 기타 검사까지 실행합니다. 문서만 바꾼 경우 브라우저 검사를 다시 실행할 필요는 없습니다.
+
+공통 CI E2E 실행시간만 측정하려면 `pnpm test:benchmark:ci`를 사용합니다. 준비된 정적 빌드를 쓰려면 `ARIAX_STATIC_STORYBOOK=1`을 지정합니다. `test-results/benchmark.json`에 실제 경과시간, 600초 예산 충족 여부, 비교 횟수, 탐색·준비·비교 단계별 시간과 가장 느린 탐색을 기록합니다. 테스트 실패 또는 예산 초과는 실패 종료이며, 시간 목표 충족이 테스트 통과를 의미하지는 않습니다. 상세 전체 E2E는 이 명령에 포함되지 않습니다.
+
+소스나 스토리를 바꾼 뒤 정적 모드를 사용하려면 먼저 `pnpm build`로 양쪽 Storybook을 다시 빌드합니다. 벤치마크는 실행 후 600초 예산을 판정하며, 10분 시점에 강제 종료하지는 않습니다. MessageScroller 동작만 반복 검사하려면 다음과 같이 실행합니다.
+
+```sh
+pnpm test tests/message-scroller.spec.ts --repeat-each=5
+```
+
+### 브라우저 준비와 제한시간
+
+상세 E2E는 한 테스트 안에서 같은 환경의 다른 스토리 사이에 Preview를 재사용합니다. 같은 스토리 재실행·테마·args·주소 변경은 새 문서로 시작합니다. 전환 제한은 페이지 시계와 독립적이며 실패 시 리스너와 애니메이션 수집 상태를 복원합니다. 각 테스트는 독립된 컨텍스트를 사용합니다.
+
+제한시간은 [tests/timeouts.ts](../../../tests/timeouts.ts)에서 관리합니다: 기본 45초, assertion·action·브라우저 준비 5초, 문서 이동 15초, Preview 전환 10초, 공통 배치 90초, spacing 배치 60초, 공식 미리보기 묶음 45~120초. 실제 스트리밍 완료 검사는 20초, 서버 준비는 120초입니다.
 
 ## 공식 예제와 스토리 연결하기
 
@@ -172,9 +187,11 @@ ARIAX_REGISTRY_URL=https://raw.githubusercontent.com/garrettjavalia/shadcn-ariax
 
 shadcn/ui의 공식 레지스트리 목록 등록은 별도 절차입니다. [등록 안내](https://ui.shadcn.com/docs/registry/registry-index)를 참고하세요.
 
-### GitHub Pages에 Storybook 게시
+### GitHub Pages에 AriaX 사이트 게시
 
-`deploy-github-pages`에 푸시하면 AriaX Storybook을 빌드해 [공개 Storybook](https://garrettjavalia.github.io/shadcn-ariax/)에 배포합니다. `dist/stylex/` 내부 파일을 업로드하며, 빌드 결과를 별도 브랜치에 저장하지 않습니다.
+`deploy-github-pages`에 푸시하면 `pnpm build:site`를 실행한 뒤 `dist/site/`를 업로드합니다. [프로젝트 홈페이지](https://garrettjavalia.github.io/shadcn-ariax/)의 진입점은 영어 랜딩 페이지인 `index.html`입니다. 브라우저에서는 지원 언어에 따라 `/shadcn-ariax/ko/` 같은 경로로 이동합니다. 각 언어의 홈페이지를 기준으로 설치 가이드는 `docs/installation/`, 컴포넌트 뷰어는 `docs/components/`에 있습니다. Pages에는 정적 사이트, 예제 모듈, 레지스트리 파일을 배포합니다. 스토리를 개발하고 비교할 때는 로컬에서 `pnpm storybook`을 실행하세요.
+
+PR에서도 프로젝트 경로로 사이트를 빌드하고 Chromium으로 검사합니다. 공개 배포는 검사를 통과한 `deploy-github-pages` 푸시 또는 해당 브랜치의 수동 실행에서 진행합니다. 배포 브랜치와 `main`의 커밋 이력이 갈라진 경우, 깨끗한 배포 브랜치 워크트리에 릴리스할 커밋의 전체 트리를 복사해 새 커밋으로 푸시하면 기존 배포 이력을 보존할 수 있습니다.
 
 처음 설정할 때는 GitHub에서 다음 두 항목을 확인합니다.
 

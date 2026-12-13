@@ -60,7 +60,7 @@ function componentExport(source: string, file: string): string {
 }
 
 /** Only map renders that directly use a fixture corresponding to an official source. */
-async function fixtureMappings(repo: string, names: Set<string>) {
+export async function fixtureMappings(repo: string, names: Set<string>) {
   const mapping = new Map<string, { stylexStoryId: string; metaSource: string; exportName: string }[]>();
   const metas = new Map<string, string>();
   for (const file of await files(resolve(repo, 'stories'), '.stories.tsx')) {
@@ -212,7 +212,7 @@ export async function generateOriginalStories(repo = root, upstream = rawRoot): 
       if (declaration?.type === 'FunctionDeclaration' && declaration.id) return [declaration.id.name];
       return [];
     });
-    const file = resolve(output, 'linked-' + source.replaceAll(/[/.]/g, '-') + '.stories.tsx');
+    const file = resolve(output, 'linked-' + source.replaceAll(/[\\/.]/g, '-') + '.stories.tsx');
     const lines = [`import fixtureMeta, * as fixtures from ${JSON.stringify(modulePath(file, resolve(repo, source)))};`];
     for (const [name, preview] of matches) lines.push(`import ${preview.exportName === 'default' ? '__Official' + name : `{ ${preview.exportName} as __Official${name} }`} from ${JSON.stringify(modulePath(file, resolve(repo, preview.source)))};`);
     // CSF needs literal title/id metadata, even though the rest comes from the fixture.
