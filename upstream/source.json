@@ -1,6 +1,6 @@
 {
   "repository": "shadcn-ui/ui",
-  "commit": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+  "commit": "7d685c2bd1f478c9227ccf762c5724d98d15bbcd",
   "base": "aria",
   "style": "nova",
   "paths": [
